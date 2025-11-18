@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Home Page</title>
+    
+    <style>
+html,body {
+  height: 100%;
+  width: 100%;
+ 
+        
+}
+
+* {
+  font-family: 'Raleway';
+  margin: 0;
+  padding: 0;
+}
+
+#banner {
+  background:linear-gradient(rgba(255,255,255,0.01), #ffffff) , url("https://i.pinimg.com/originals/55/74/54/557454f9d762c6b6c9efdaec66b4dbb9.jpg");
+  height: 620px;
+  background-size: cover;
+  background-position: center;
+}
+
+.banner-text {
+  text-align: center;
+  color: #9E006C;
+  padding-top: 180px;
+}
+
+.banner-text h1 {
+  font-size: 80px;
+}
+
+.banner-text p {
+  font-size: 30px;
+}
+button {
+            display: block;
+            margin: 0 auto; 
+            margin-top:10px;
+            padding: 10px 20px; 
+            font-size: 20px; 
+            background-color: #A40875; 
+            border-color: #640447;
+            border-radius: 2px; 
+            color: white;
+            cursor: pointer;
+        }
+
+       
+        button:hover {
+            background-color: #640447; 
+        }
+
+    </style>
+
+</head>
+<body>
+     <section id="banner">
+     
+    <div class="banner-text">
+      <h1>
+        MOOD BASED RECOMMENDATION SYSTEM
+      </h1>
+      <p>Embracing life's ups and downs, one mood at a time :)</p>
+      
+    </div>
+    <form action="{{ url_for('register') }}" method="get">
+        <button type="submit">Register/Login</button>
+    </form>
+    </div>
+</body>
+</html>

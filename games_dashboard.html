@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Games Dashboard</title>
+    <style>
+        /* Dashboard styling */
+        body {
+            font-family: "Poppins", sans-serif;
+            background:url("https://i.pinimg.com/originals/55/74/54/557454f9d762c6b6c9efdaec66b4dbb9.jpg");
+        }
+
+        header {
+            background-color: #A40875;
+            color: #fff;
+            text-align: center;
+            padding: 1rem 0;
+            margin-bottom: 25px;
+        }
+
+        main {
+            margin-top: 90px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 1rem;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+            border-radius: 5px;
+        }
+
+        /* Games dashboard specific styling */
+        .game-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+        }
+
+        .game-card {
+            width: 200px;
+            height: 200px;
+            margin: 20px;
+            background-color: #A40875;
+            color: #fff;
+            text-align: center;
+            line-height: 200px;
+            font-size: 1.5rem;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.3s ease;
+        }
+
+        .game-card:hover {
+            background-color: #640447;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <header>
+            <h1>Games Dashboard</h1>
+        </header>
+     
+        <section class="game-container">
+            <div class="game-card" onclick="startMemoryGame()">Game 1</div>
+            <div class="game-card" onclick="startTetrisGame()">Game 2</div>
+            <!-- Add more game cards as needed -->
+        </section>
+    </main>
+
+ 
+<script>
+    function startMemoryGame() {
+        // Use AJAX to trigger the Python script execution
+        var xhr = new XMLHttpRequest();
+        xhr.open('GET', '/run_memory_game', true);
+        xhr.send();
+
+        // Optionally, you can remove the button after starting the game
+        var button = document.querySelector('.game-button');
+        if (button) {
+            button.remove();
+        }
+    }
+
+      function startTetrisGame() {
+        // Use AJAX to trigger the Python script execution
+        var xhr = new XMLHttpRequest();
+        xhr.open('GET', '/run_tetris_game', true);
+        xhr.send();
+
+        // Optionally, you can remove the button after starting the game
+        var button = document.querySelector('.game-button');
+        if (button) {
+            button.remove();
+        }
+    }
+</script>
+
+</body>
+</html>
